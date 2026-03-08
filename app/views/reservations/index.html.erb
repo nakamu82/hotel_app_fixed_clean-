@@ -1,0 +1,28 @@
+<h1>あなたの予約一覧</h1>
+
+<% @reservations.each do |r| %>
+  <div class="card m-3">
+
+    <% if r.room.image.attached? %>
+      <%= image_tag r.room.image %>
+    <% else %>
+      <%= image_tag "no_image.png" %>
+    <% end %>
+
+   <h3><%= link_to r. room.name, room_path(r.room) %></h3>    
+    <p>料金：<%= r.room.price %>円</p>
+    <p>説明：<%= r.room.description %></p>
+
+    <% nights = (r.end_date - r.start_date).to_i %>
+    <% total_price = nights * r.people * r.room.price %>
+    <p>合計料金：<%= total_price %>円</p>
+    <p>チェックイン日：<%= r.start_date.strftime("%Y/%m/%d") %></p>
+    <p>チェックアウト日：<%= r.end_date.strftime("%Y/%m/%d") %></p>
+
+    <p>宿泊日数：<%= nights %>日</p>
+    <p>人数：<%= r.people %>人</p> 
+    
+    <p>予約確定日時：<%= r.created_at.strftime("%Y/%m/%d %H:%M") %></p>
+
+  </div>
+<% end %>

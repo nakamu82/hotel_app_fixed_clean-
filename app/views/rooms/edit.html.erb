@@ -1,0 +1,42 @@
+<h1>施設の編集</h1>
+
+<%= form_with model: @room do |f| %>
+  <div>
+    <%= f.label :name, "施設名" %>
+    <%= f.text_field :name %>
+  </div>
+
+  <div>
+    <%= f.label :description, "紹介文" %>
+    <%= f.text_area :description %>
+  </div>
+
+  <div>
+    <%= f.label :price, "料金" %>
+    <%= f.number_field :price, min: 1 %>
+  </div>
+
+  <div>
+    <%= f.label :address, "住所" %>
+    <%= f.text_field :address %>
+  </div>
+
+  <div>
+    <%= f.label :image, "施設画像" %>
+
+    <% if @room.image.attached? %>
+      <%= image_tag @room.image %>
+    <% end %>
+
+    <%= f.file_field :image %>
+  </div>
+
+  <%= f.submit "更新する" %>
+  <div>
+</div>
+<% end %>
+
+
+
+<%= link_to "削除する", room_path(@room), data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %>
+<%= link_to "施設詳細へ戻る", room_path(@room) %>
