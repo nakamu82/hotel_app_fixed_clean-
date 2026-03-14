@@ -9,12 +9,12 @@
 
         <li>
           <% if current_user.icon.attached? %>
-            <%= link_to rooms_path do %>
-              <%= image_tag current_user.icon %>
+            <%= link_to edit_user_path(current_user) do %>
+              <%= image_tag current_user.icon , size: "40x40" %>
            <% end %>
           <% else %>
-           <%= link_to rooms_path do %>
-             <%= image_tag "default_icon.png" %>
+           <%= link_to edit_user_path(current_user) do %>
+             <%= image_tag "default_icon.png" , size: "40x40" %>
            <% end %>
           <% end %>
         </li>
@@ -30,6 +30,7 @@
             <li><%= link_to "アカウント情報", user_path(current_user), class: "dropdown-item" %></li>
             <li><%= link_to "プロフィール編集", edit_user_path(current_user), class: "dropdown-item" %></li>
             <li><%= link_to "アカウント編集", edit_user_registration_path, class: "dropdown-item" %></li>
+            <li><%= link_to "施設管理ページ", rooms_path, class: "dropdown-item" %></li>
           </ul>          
         </li>
         <%= link_to "ログアウト", destroy_user_session_path, data: { turbo_method: :delete } %>
