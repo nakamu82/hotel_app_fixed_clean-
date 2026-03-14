@@ -1,0 +1,12 @@
+<h1>アカウント情報</h1>
+
+<div class="card">
+  <p>名前：<%= @user.name %></p>
+  <p>自己紹介：<%= @user.introduction %></P>
+  <p>メールアドレス：<%= @user.email %></p>
+  <p>パスワード：********</p>
+
+  <%= link_to "プロフィール編集", edit_user_path(@user) %>
+  <%= link_to "アカウント編集", edit_user_registration_path %>
+
+</div>

@@ -1,0 +1,17 @@
+<h1>予約内容の確認</h1>
+
+<p>施設名：<%= @room.name %></p>
+<p>チェックイン日：<%= @reservation.start_date.strftime("%Y/%m/%d") %></p>
+<p>チェックアウト日：<%= @reservation.end_date.strftime("%Y/%m/%d") %></p>
+<p>料金：<%= @room.price %>円 / 日</p>
+<p>宿泊日数：<%= @nights.to_i %>泊</p>
+<p>人数：<%= @reservation.people %>人</p>
+<p>合計金額：<%= @total_price.to_i %>円</p>
+
+<%= form_with model: @reservation, url: room_reservations_path(@room), method: :post, data: { turbo: false } do |f| %>
+  <%= f.hidden_field :start_date %>
+  <%= f.hidden_field :end_date %>
+  <%= f.hidden_field :people %>
+
+  <%= f.submit "予約を確定する" %>
+<% end %>
